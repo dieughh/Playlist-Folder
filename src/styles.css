@@ -1,0 +1,766 @@
+.ps-playlist-folders {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: calc(100% - 20px);
+    container-type: inline-size;
+    min-width: 0;
+    max-height: min(34dvh, 278px);
+    margin: 0 10px 8px;
+    padding: 0 3px 2px;
+    color: var(--ym-controls-color-primary-text-enabled_variant, inherit);
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.ps-playlist-folders[data-sized='true'] {
+    max-height: max(94px, calc(100dvh - 240px));
+}
+
+.ps-playlist-folders__resize {
+    /* Handle, heading, one folder row, and panel padding. */
+    --ps-folders-min-height: 74px;
+    position: relative;
+    flex: 0 0 12px;
+    cursor: ns-resize;
+    touch-action: none;
+    user-select: none;
+}
+
+.ps-playlist-folders__resize::after {
+    content: '';
+    position: absolute;
+    inset: 5px 0 auto;
+    height: 1px;
+    border-radius: 2px;
+    background: var(--ym-controls-color-secondary-outline-disabled_stroke, #8884);
+}
+
+.ps-playlist-folders__resize:is(:hover, :focus-visible, [data-resizing='true'])::after {
+    height: 2px;
+    background: var(--ym-controls-color-primary-text-enabled, #aaa);
+}
+
+.ps-playlist-folders__content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.ps-playlist-folders__scroll {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+}
+
+.ps-folders-scroller {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.ps-folders-scroller__thumb {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    width: 5px;
+    border-radius: 8px;
+    background: var(--ym-controls-color-primary-text-enabled, #888);
+    opacity: 0;
+    transition: opacity 180ms ease;
+    pointer-events: none;
+}
+
+.ps-folders-scroller__thumb[data-visible='true'] {
+    opacity: 0.48;
+}
+
+.ps-playlist-folders :is(button, a) {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+}
+
+.ps-playlist-folders button:not(:disabled) {
+    cursor: pointer;
+}
+
+.ps-playlist-folders :is(button, a):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+
+.ps-playlist-folders__heading,
+.ps-playlist-folders__row,
+.ps-playlist-folders__item {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    border-radius: 7px;
+}
+
+.ps-playlist-folders__heading {
+    justify-content: space-between;
+    padding-left: 7px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.ps-playlist-folders__heading span,
+.ps-playlist-folders__title,
+.ps-playlist-folders__item a {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ps-playlist-folders button.ps-playlist-folders__icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    padding: 0;
+    border-radius: 6px;
+}
+
+.ps-playlist-folders :is(button, a):hover:not(:disabled),
+.ps-playlist-folders [data-drop='true'],
+.ps-playlist-folders [data-ps-pointer-over] {
+    background: var(--ym-controls-color-secondary-default-hovered, #8883);
+}
+
+.ps-playlist-folders [data-drop='true'],
+.ps-playlist-folders [data-ps-pointer-over] {
+    outline: 1px solid var(--ym-controls-color-primary-outline-selected_stroke, currentColor);
+    outline-offset: -1px;
+}
+
+.ps-playlist-folders button:disabled {
+    opacity: 0.35;
+}
+
+.ps-playlist-folders__folder {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 32px;
+    padding: 0 6px;
+    text-align: left;
+    border-radius: 7px;
+}
+
+.ps-playlist-folders__chevron {
+    flex: none;
+    width: var(--ym-icon-size-xxxs, 18px);
+    height: var(--ym-icon-size-xxxs, 18px);
+    color: var(--ym-controls-color-primary-on_outline-enabled, inherit);
+    visibility: hidden;
+}
+
+.ps-playlist-folders__row:hover .ps-playlist-folders__chevron {
+    visibility: visible;
+}
+
+.ps-playlist-folders__folder[aria-expanded='true'] .ps-playlist-folders__chevron {
+    transform: rotate(90deg);
+}
+
+.ps-playlist-folders__count {
+    margin-left: auto;
+    opacity: 0.65;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ps-playlist-folders__items {
+    margin: 0 0 3px 13px;
+    padding: 0 0 0 5px;
+    list-style: none;
+    border-left: 1px solid var(--ym-controls-color-secondary-outline-disabled_stroke, #8884);
+}
+
+.ps-playlist-folders__item .ps-playlist-folders__entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+    padding: 5px 4px;
+    text-decoration: none;
+    text-align: left;
+    border-radius: 6px;
+}
+
+.ps-playlist-folders__item {
+    position: relative;
+}
+
+.ps-playlist-folders button.ps-playlist-folders__play {
+    position: absolute;
+    inset-inline-start: 4px;
+    top: 50%;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border-radius: 4px;
+    background: #0006;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(-50%);
+}
+
+.ps-playlist-folders button.ps-playlist-folders__play[data-wave='true'] {
+    border-radius: 50%;
+}
+
+.ps-playlist-folders__item:is(:hover, :focus-within) .ps-playlist-folders__play {
+    opacity: 1;
+}
+
+.ps-playlist-folders button.ps-playlist-folders__play:is(:hover, :focus-visible) {
+    background: #0009;
+    outline-color: #fff;
+}
+
+.ps-playlist-folders__cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    border-radius: 4px;
+    color: var(--ym-controls-color-primary-text-enabled, inherit);
+    background: var(--ym-surface-color-primary-enabled-list);
+}
+
+.ps-playlist-folders__cover[data-wave='true'] {
+    border-radius: 50%;
+}
+
+.ps-playlist-folders__cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ps-playlist-folders__meta {
+    display: grid;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.ps-playlist-folders__meta span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ps-playlist-folders__meta span + span {
+    color: var(--ym-controls-color-primary-text-enabled, inherit);
+}
+
+.ps-playlist-folders__empty {
+    padding: 4px 7px 7px;
+    text-align: left;
+    opacity: 0.75;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.ps-playlist-folders__heading-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ps-playlist-folders__heading-label svg {
+    flex: none;
+}
+
+.ps-playlist-folders__folder-cover {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.ps-playlist-folders__folder-art {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+}
+
+.ps-playlist-folders__folder-badge {
+    display: none;
+}
+
+.ps-playlist-folders__folder-symbol {
+    flex: none;
+    opacity: 0.76;
+}
+
+.ps-playlist-folders__folder-mosaic {
+    display: none;
+}
+
+@container (max-width: 100px) {
+    .ps-playlist-folders__resize {
+        --ps-folders-min-height: 94px;
+    }
+
+    .ps-playlist-folders__heading {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .ps-playlist-folders__heading .ps-playlist-folders__heading-label,
+    .ps-playlist-folders__row > button.ps-playlist-folders__icon,
+    .ps-playlist-folders__folder :is(.ps-playlist-folders__chevron, .ps-playlist-folders__title, .ps-playlist-folders__count),
+    .ps-playlist-folders__entry .ps-playlist-folders__meta,
+    span.ps-playlist-folders__empty,
+    li.ps-playlist-folders__empty {
+        display: none;
+    }
+
+    .ps-playlist-folders__scroll {
+        scrollbar-width: none;
+    }
+
+    .ps-playlist-folders__group {
+        padding: 2px 0;
+    }
+
+    .ps-playlist-folders__group[data-mosaic='true'][data-open='true'] {
+        margin-block: 2px;
+        border-radius: 13px;
+        background: var(--ym-surface-color-primary-enabled-list, #8882);
+    }
+
+    .ps-playlist-folders__group[data-mosaic='true'][data-open='true'] .ps-playlist-folders__folder:not(:hover) {
+        background: transparent;
+    }
+
+    .ps-playlist-folders__group[data-mosaic='true'][data-open='false'] .ps-playlist-folders__folder-symbol {
+        display: none;
+    }
+
+    .ps-playlist-folders__folder-mosaic {
+        display: grid;
+        box-sizing: border-box;
+        grid-template-columns: repeat(2, 17px);
+        grid-auto-rows: 17px;
+        gap: 2px;
+        width: 44px;
+        height: 44px;
+        padding: 4px;
+        overflow: hidden;
+        border-radius: 11px;
+        background: var(--ym-surface-color-primary-enabled-list, #8882);
+        pointer-events: none;
+    }
+
+    .ps-playlist-folders__folder-mosaic .ps-playlist-folders__cover {
+        width: 17px;
+        height: 17px;
+        border-radius: 5px;
+    }
+
+    .ps-playlist-folders__folder-mosaic .ps-playlist-folders__cover[data-wave='true'] {
+        border-radius: 50%;
+    }
+
+    .ps-playlist-folders__folder-mosaic svg {
+        width: 12px;
+        height: 12px;
+    }
+
+    .ps-playlist-folders__row {
+        justify-content: center;
+    }
+
+    .ps-playlist-folders__row .ps-playlist-folders__folder {
+        flex: 0 0 48px;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0;
+        border-radius: 9px;
+    }
+
+    .ps-playlist-folders__folder[aria-expanded='true'] {
+        background: var(--ym-surface-color-primary-enabled-list, #8882);
+    }
+
+    .ps-playlist-folders__folder .ps-playlist-folders__folder-symbol {
+        width: 27px;
+        height: 27px;
+    }
+
+    .ps-playlist-folders__folder .ps-playlist-folders__folder-cover {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+    }
+
+    .ps-playlist-folders__folder-badge {
+        position: absolute;
+        right: -3px;
+        bottom: -3px;
+        display: grid;
+        width: 17px;
+        height: 17px;
+        place-items: center;
+        border: 1px solid var(--ym-background-color-primary-enabled-basic, #000);
+        border-radius: 5px;
+        background: var(--ym-background-color-primary-enabled-popover, #222);
+        color: var(--ym-controls-color-primary-text-enabled_variant, #eee);
+    }
+
+    .ps-playlist-folders__folder-badge svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .ps-playlist-folders__items {
+        display: grid;
+        gap: 1px;
+        margin: 3px 0 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .ps-playlist-folders__item .ps-playlist-folders__entry {
+        justify-content: center;
+        padding: 3px 0;
+    }
+
+    .ps-playlist-folders button.ps-playlist-folders__play {
+        inset-inline-start: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.ps-playlist-folders__group[data-reorder='before'] {
+    box-shadow: inset 0 2px var(--ym-controls-color-primary-outline-selected_stroke, currentColor);
+}
+
+.ps-playlist-folders__group[data-reorder='after'] {
+    box-shadow: inset 0 -2px var(--ym-controls-color-primary-outline-selected_stroke, currentColor);
+}
+
+.ps-folders-menu {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    min-width: 210px;
+    max-width: calc(100vw - 16px);
+    margin: 0;
+    padding: 6px;
+    border: 1px solid var(--ym-surface-color-primary-enabled-list, #8882);
+    border-radius: 16px;
+    color: var(--ym-controls-color-primary-text-enabled_variant, inherit);
+    background: var(--ym-background-color-primary-enabled-popover, #1a1a1a);
+    box-shadow: 0 8px 24px var(--ym-shadow-modal-xl, #0007);
+    font: inherit;
+}
+
+.ps-folders-menu button {
+    display: flex;
+    align-items: center;
+    gap: var(--ym-spacer-size-s, 10px);
+    width: 100%;
+    min-height: 36px;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ps-folders-menu button:is(:hover, :focus-visible):not(:disabled) {
+    background: var(--ym-controls-color-secondary-default-hovered, #8883);
+}
+
+.ps-folders-menu button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.ps-folders-menu__flip {
+    transform: rotate(180deg);
+}
+
+.ps-folders-drag-preview:popover-open {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    z-index: var(--ym-z-index-overlay, 700);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: max-content;
+    max-width: min(230px, 50vw);
+    padding: 6px 10px 6px 6px;
+    border: 1px solid var(--ym-surface-color-primary-enabled-list, #8884);
+    border-radius: 10px;
+    color: var(--ym-controls-color-primary-text-enabled_variant, inherit);
+    background: var(--ym-background-color-primary-enabled-popover, #1a1a1a);
+    box-shadow: 0 4px 18px var(--ym-shadow-modal-xl, #0007);
+    pointer-events: none;
+}
+
+.ps-folders-drag-preview[data-over-folder='true'] {
+    border-color: var(--ym-controls-color-primary-outline-selected_stroke, currentColor);
+}
+
+.ps-folders-drag-preview .ps-playlist-folders__cover {
+    flex-basis: 34px;
+    height: 34px;
+}
+
+.ps-folder-editor {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(660px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--ym-surface-color-primary-enabled-list, #8882);
+    border-radius: 18px;
+    background: var(--ym-background-color-primary-enabled-content, #121212);
+    box-shadow: 0 12px 36px var(--ym-shadow-modal-xl, #0007);
+    color: var(--ym-controls-color-primary-text-enabled_variant, inherit);
+    font: inherit;
+}
+
+.ps-folder-editor::backdrop {
+    background: var(--ym-background-color-primary-enabled-overlay, #0008);
+}
+
+.ps-folder-editor__body {
+    display: grid;
+    align-items: end;
+    grid-template-columns: clamp(104px, 26vw, 172px) minmax(0, 1fr);
+    gap: clamp(12px, 4vw, 24px);
+    padding: clamp(12px, 4vw, 24px);
+    background: linear-gradient(var(--ym-surface-color-primary-enabled-list), transparent);
+}
+
+.ps-folder-editor__cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    background: var(--ym-surface-color-primary-enabled-list);
+    color: var(--ym-controls-color-primary-text-enabled_variant, inherit);
+    font: inherit;
+    cursor: pointer;
+}
+
+.ps-folder-editor__cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ps-folder-editor__cover svg {
+    width: 38px;
+    height: 38px;
+    opacity: 0.65;
+}
+
+.ps-folder-editor__cover span {
+    position: absolute;
+    bottom: 9px;
+    max-width: calc(100% - 8px);
+    padding: 5px 8px;
+    border-radius: 15px;
+    background: var(--ym-controls-color-secondary-default-enabled, #8884);
+    color: inherit;
+    font-size: 12px;
+}
+
+.ps-folder-editor__cover:has(img) span {
+    background: #000a;
+    color: #fff;
+}
+
+.ps-folder-editor__details {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ps-folder-editor__details :is(label, span) {
+    color: var(--ym-controls-color-primary-text-enabled, inherit);
+    font-size: 13px;
+}
+
+.ps-folder-editor__details input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 3px 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(22px, 4vw, 44px);
+    font-weight: 700;
+}
+
+.ps-folder-editor__details input:focus-visible {
+    box-shadow: 0 1px var(--ym-controls-color-primary-text-enabled, currentColor);
+}
+
+.ps-folder-editor__details p {
+    margin: 3px 0 0;
+    color: var(--ym-message-color-error-text-enabled, #f66);
+    font-size: 13px;
+}
+
+.ps-folder-picker {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--ym-surface-color-primary-enabled-list, #8882);
+    border-radius: 18px;
+    background: var(--ym-background-color-primary-enabled-content, #121212);
+    box-shadow: 0 12px 36px var(--ym-shadow-modal-xl, #0007);
+    color: var(--ym-controls-color-primary-text-enabled_variant, inherit);
+    font-family: inherit;
+}
+
+.ps-folder-picker::backdrop {
+    background: var(--ym-background-color-primary-enabled-overlay, #0008);
+}
+
+.ps-folder-picker__body {
+    padding: 16px 18px 20px;
+}
+
+.ps-folder-picker__header,
+.ps-folder-picker__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ps-wave-menu-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    color: inherit;
+    text-align: left;
+}
+
+.ps-folder-picker__header {
+    justify-content: space-between;
+}
+
+.ps-folder-picker__header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.ps-folder-picker__body > p {
+    margin: 12px 0;
+    color: var(--ym-controls-color-primary-text-enabled, inherit);
+    overflow-wrap: anywhere;
+}
+
+.ps-folder-picker__list {
+    min-width: 0;
+    max-height: min(230px, 38vh);
+    margin: 0 0 6px;
+    padding: 2px;
+    overflow: auto;
+    border: 0;
+}
+
+.ps-folder-picker__list legend {
+    margin-bottom: 4px;
+    color: var(--ym-controls-color-primary-text-enabled, inherit);
+}
+
+.ps-folder-picker__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.ps-folder-picker__option span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ps-folder-picker__option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.ps-folder-picker__option:hover,
+.ps-folder-picker__option:has(:checked) {
+    background: var(--ym-controls-color-secondary-default-hovered, #8883);
+}
+
+.ps-folder-picker__option:has(:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+.ps-folder-picker__actions {
+    justify-content: flex-end;
+    margin-top: 12px;
+}

@@ -1,0 +1,30 @@
+{
+    "id": "5e5ab46f-7958-4871-93b4-c81ebe151fb5",
+    "directoryName": "5e5ab46f-7958-4871-93b4-c81ebe151fb5",
+    "name": "Playlist folder",
+    "description": "Сворачиваемые папки и ручной порядок плейлистов в боковой панели Яндекс Музыки.",
+    "version": "0.0.1",
+    "author": "dieugh",
+    "type": "web-addon",
+    "image": "Assets/logo.png",
+    "banner": "Assets/banner.png",
+    "libraryLogo": "Assets/logo.png",
+    "tags": [
+        "Playlist",
+        "Script"
+    ],
+    "dependencies": [],
+    "allowedUrls": [
+        "https://api.music.yandex.net/playlist/",
+        "https://api.music.yandex.net/users/"
+    ],
+    "supportedVersions": [],
+    "requirements": {
+        "minHostApi": 1,
+        "capabilities": [
+            "lifecycle-v1",
+            "async-start-v1",
+            "resource-read-v1"
+        ]
+    }
+}
